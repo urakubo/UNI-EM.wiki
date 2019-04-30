@@ -1,4 +1,4 @@
-* [Home](Home)
+### [Home](Home)
 ### How to use:
 * [Dojo proofreader](How-to-use:-Dojo-proofreader)
 * [3D annotator](How-to-use:-3D-annotator)
