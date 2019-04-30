@@ -87,6 +87,6 @@ exec_template="python UNI_EM\plugins\Template\run_example.py." The function _Run
 
 <BR>
 <p align="center">
-  <img src="Images/Template_Training.png" alt="Template dialog" width="800">
+  <img src="Images/Template_Training.png" alt="Template dialog" width="650">
 </p>
 <BR>
