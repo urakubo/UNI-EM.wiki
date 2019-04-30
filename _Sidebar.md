@@ -1,3 +1,4 @@
+Table of Contents
 ### [Home](Home)
 ### How to use:
 * [Dojo proofreader](How-to-use%3A-Dojo-proofreader)
