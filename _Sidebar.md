@@ -1,9 +1,9 @@
 Table of Contents
 * [Overview](Home)
 
-How to use:
-* [Dojo proofreader](How-to-use%3A-Dojo-proofreader)
-* [3D annotator](How-to-use%3A-3D-annotator)
+* How to use:
+** [Dojo proofreader](How-to-use%3A-Dojo-proofreader)
+** [3D annotator](How-to-use%3A-3D-annotator)
 * [2D CNNs](How-to-use%3A-2D-CNNs)
 * [3D FFN](How-to-use%3A-3D-FFN)
 * [2D/3D filters](How-to-use%3A-2D-and-3D-filters)
