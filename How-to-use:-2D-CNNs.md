@@ -34,6 +34,6 @@ The VAST Lite is recommended for the ground truth generation (https://software.r
 
 <BR>
 <p align="center">
-  <img src="Images/_2DNN.png" alt="2D DNN" width="800">
+  <img src="Images/_2DNN.png" alt="2D DNN" width="650">
 </p>
 <BR>
