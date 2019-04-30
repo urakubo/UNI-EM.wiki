@@ -15,6 +15,6 @@ Click the "Save image" button at the right side. A screenshot of the scene will 
 
 <BR>
 <p align="center">
-  <img src="Images/Annotator.png" alt="3D Annotator" width="800">
+  <img src="Images/Annotator.png" alt="3D Annotator" width="650">
 </p>
 <BR>
