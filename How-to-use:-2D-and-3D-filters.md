@@ -10,7 +10,7 @@ UNI-EM has a variety of 2D and 3D image filters. Select Plugins → 2D/3D Filter
 
 <BR>
 <p align="center">
-  <img src="Images/Filter.png" alt="Filter" width="800">
+  <img src="Images/Filter.png" alt="Filter" width="700">
 </p>
 <BR>
 
