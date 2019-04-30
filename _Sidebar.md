@@ -9,5 +9,5 @@
 * [Mitochondria segmentation using 2D CNN](Mitochondria-segmentation-using-2D-CNN)
 * [Neuron segmentation using 3D FFN](Neuron-segmentation-using-3D-FFN) 
 ### Advanced topics
-* How to make a plugin
+* [How to make a plugin](How-to-make-a-plugin)
 * How to build a Python application
