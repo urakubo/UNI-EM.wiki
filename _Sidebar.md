@@ -1,5 +1,11 @@
 #### Table of Contents
 * [Overview](Home)
+  * [Introduction](Home#Introduction)
+  * [System requirements](Home#System-requirements)
+  * [Installation](Home#Installation)
+  * [Authors](Home#Authors)
+  * [License](Home#License)
+  * [Acknowledgments](#Acknowledgments)
 * How to use
   * [Dojo proofreader](How-to-use%3A-Dojo-proofreader)
   * [3D annotator](How-to-use%3A-3D-annotator)
