@@ -1,5 +1,5 @@
 * [English](Home)
-* [Japanese](locale.ja-JP.Home-ja-Ja)
+* [Japanese](https://github.com/urakubo/UNI-EM/wiki/Home-ja-JP)
 
 #### Table of Contents
 * [Overview](Home)
