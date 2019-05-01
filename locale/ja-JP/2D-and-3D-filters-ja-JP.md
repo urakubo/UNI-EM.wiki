@@ -1,16 +1,16 @@
-UNI-EM has a variety of 2D and 3D image filters. Select Plugins → 2D/3D Filters in the dropdown menu of UNI-EM. The dialog of 2D/3D Filters will appear.
-
-1.	Specify "Target Folder" and "Output Folder" at the bottom of the Dialog. The target folder contains target images applied to filters, and the filtered images are stored in the output folder. Confirm that the target images appear in the area "Target Image."
-2.	Drug a filter from "2D Filter" or "3D Filter" and drop it in "Filter Application". If users apply multiple filters, drug and drop them to "Filter Application".
-3.	Specify filter parameters. Parameter setting widget appears if users click the parameter in "Filter Application".
-4.	Click "Obtain sample output" to obtain a sample output image after the filter application. Repeat trial-and-error until obtaining a required image.
-5.	Click "Execute". The filter(s) are applied to the images in "Target Folder", and the outputs are stored in "Output Folder."
-6.	Click "Save Parameters" and "Load Paraemters" to save and load the parameter setting.
-7.	Check "Normalized" then image intensity is normalized for visibility.
+### 2D/3Dフィルタ
+二次元スタック画像の前処理、後処理用に2D/3Dフィルタ関数が実装されています。 UNI-EM上端のドロップダウンメニュー左から四番目のPlugins → 2D/3D Filtersを選択してください。ダイアログが起動します。
+1. ダイアログ下段の最上段"Target Folder"に適用したい画像が存在するフォルダを、 "Output Folder"にフィルタ処理後の画像ファイルを保存するフォルダを指定してください。上段中央"Target image"欄に "Target Folder"中の画像が表示されることを確認してください。
+2. 上段左の"2D Filter","3D Filter"より適用したいフィルタをドラッグして、右どなりの"Filter Application"にドロップしてください。適用するフィルタが表示されます。複数のフィルタを連続して適用する場合は、さらにフィルタをドラッグ＆ドロップしてください。
+3. "Filter Application"欄の各フィルタをクリックすると、下スペースに各フィルタのパラメータが表示されます。必要な結果が得られるようにパラメータを変更してください。
+4. "Obtain sample output" ボタンをクリックすると、"Filter Application"各フィルタを適用し、結果を右の"Sample output image" 表示します。所望の結果が得られるまで、フィルタの組み合わせおよびパラメータを変更し、サンプル画像を確認する操作を繰り返してください。
+5. 満足のいくフィルタが得られたら、"Execute" ボタンをクリックしてください。"Target Folder"中の各画像に同フィルタを適用して、出力を"Output Folder"に保存します。
+6. フィルタ設定を保存したい場合は"Save Parameters"ボタンを、保存したフィルタを読みだしたい場合は"Load Parameters"ボタンをクリックしてください。
+7. Normalized ボタンをチェックすると、表示画像の強度が規格化され見やすくなります。
 
 <BR>
 <p align="center">
-  <img src="Images/Filter.png" alt="Filter" width="650">
+  <img src="Images/Filter.png" alt="Filter" width="800">
 </p>
 <BR>
 

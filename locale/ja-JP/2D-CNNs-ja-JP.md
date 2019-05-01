@@ -1,39 +1,38 @@
-We implemented 2D CNN (Resnet/U-net/Highwaynet/Densenet)-based segmentation programs. The original program is as follows:
+### 2次元DNNを用いたセグメンテーション：
+コントロールパネルからResNet/U-net/Highwaynet/Densenet に基づいて2次元EM画像のセグメンテーションを行うことができます。U-netは空間高周波数の境界部分と大域的な特徴の両方を同時に抽出することのできる優れたCNNです。Torsten Bullmann博士が実装を行いました。
+	- <https://github.com/tbullmann/imagetranslation-tensorflow>
 
-	- https://github.com/tbullmann/imagetranslation-tensorflow
-#### Requirements. 
-1.	one-page ground truth with 512 x 512 xy-pixels.
-2.	Six min training period with a NVIDIA-GPU card (in the case of GTX1070).
+1. Vast liteを利用するなどして ( https://software.rc.fas.harvard.edu/lichtman/vast/ )、EM画像から正解セグメンテーション（ground truth）を作成してください。EM画像、Segmentation画像のペアとして、Dojo-standalone/data/_2DNN_training_imagesおよびDojo-standalone/data/ _2DNN_ground_truth_imagesフォルダに保存してください。画像フォーマットはどちらもgray scale png, tiffとしてください。
+2. コントロールパネル上端のドロップダウンメニューよりSegmentation → 2DNNを選択して、Training, Inferenceの2つのタブを持つダイアログを起動してください。
+3. Trainingタブを選択し各パラメータを設定してください **[参考]** ：
+	- Image Folder 入力EM画像のtiff/png連続番号ファイルの入ったフォルダ
+	- Segmentation Folder 正解セグメンテーション画像のtiff/png連続番号ファイルの入ったフォルダ
+	- Checkpoint	トレーニングしたDNNの結合強度を保存するフォルダ
+	- Model		学習モデルの指定 "pix2pix", "pix2pix2", "CycleGAN"
+	- Generator	DNNトポロジの指定 "unet", "resnet", "highwaynet", "densenet"
+	- Loss function	損失関数　"hinge", "square", "softmax", "approx", "dice", "logistic"
+	- Augmentation	トレーニングデータ水増し方向の設定 {fliplr  ,flipud, transpose} 
+	- Maximal epochs	トレーニング回数	
+	- Display Frequency 	指定回数に一度Inferenceを行い、結果をCheckpointにhtml形式で出力する。
+	- Save Parameters	上記パラメータを指定ファイルに保存します。
+	- Load Parameters	上記パラメータを指定ファイルから読み出します。
 
-The VAST Lite is recommended for the ground truth generation (https://software.rc.fas.harvard.edu/lichtman/vast/ ).
+4. Executeボタンをクリックしてトレーニングを開始します。既定パラメータにて、サンプルEM画像データ[UNI-EM]/data/DNN_training_images および サンプルSegmentation画像[UNI-EM]/data/DNN_ground_truth/49.png を対象にトレーニングを行います。
+5. プルダウンメニューよりSegmentation → Tensorboradを選択して、トレーニングの進捗を確認してください。既定パラメータにてサンプルEM/Segmentation画像のトレーニングを行った場合、NVIDIA GeForce GTX 1070 で5分程度かかりました。
+6. コマンドプロンプトに"saving model"と表示されたらトレーニング終了です。
+7. Checkpointフォルダに "model-XXXXX.data-XXXXX-of-XXXXX" (800 MB) が出力されていることを確認してください。このファイルにトレーニング結果が保存されています。
+8. Segmentation → 2DNNを選択して、さらにInferenceタブを選択し各パラメータを設定してください。
+	- Image Folder	入力EM画像のtiff/png連続番号ファイルの入ったフォルダ
+	- Output Segmentation Folder 出力セグメンテーション画像を保存するフォルダの指定
+	- Checkpoint トレーニングしたDNNの結合強度ファイル"model.ckpt-XXXX.data-YYYY-of-ZZZZ" の指定 (X,Y,Zは数字）。ファイル名が指定されない場合は、指定フォルダ内でもっとも大きな番号をもつ"model.ckpt "が選択されます。
 
-
-#### Procedure:
-1.	Select Segmentation → 2D DNN in the pulldown menu. A dialog that has the two tabs appears: training and inference.
-2.	Select the training tab and specify parameters:
-	- Image Folder:	Folder containing EM images (tiff/png images).
-	- Segmentation Folder: Folder containing ground truth segmentation (tiff/png images).
-	- Checkpoint folder: The CNN model will be stored.
-	- Generator:	"unet", "resnet", "highwaynet", "densenet"
-	- Loss function:"hinge", "square", "softmax", "approx", "dice", "logistic"
-	- Augmentation:	{fliplr  ,flipud, transpose} 
-	- Maximal epochs
-	- Display Frequency
-	- Save Parameters
-	- Load Parameters
-3. Execute training. The default parameters target a sample EM image "[UNI-EM]/data/DNN_ground_truth/49.png" and segmentation image "[UNI-EM]/data/DNN_training_images/49.png".
-4. Select Segmentation → Tensorboard to inspect the progression of training. It took 5 min for the training of sample data by use of NVIDIA GeForce GTX 1070.
-5. The console window shows the end of training as "saving model".
-6. Confirm the connectivity file "model-XXXXX.data-XXXXX-of-XXXXX" (800 MB) in the checkpoint folder. 
-9. Select Segmentation → 2D DNN, and set the parameters of the inference tab.
-	- Image Folder:	Folder containing EM images (tiff/png images).
-   	- Output Segmentation Folder 
-	- Checkpoint 
-10. Execute inference.
-11. Check that the inference results are stored in the Output Segmentation Folder (Dojo_Standalone/data/DNN_segmentation by default).
+9. Executeボタンをクリックして推定を開始します。
+10. 推定結果はデフォルトでDojo_Standalone/data/DNN_segmentationに保存されます 。
 
 <BR>
 <p align="center">
-  <img src="Images/_2DNN.png" alt="2D DNN" width="650">
+  <img src="Images/_2DNN.png" alt="2D DNN" width="800">
 </p>
 <BR>
+
+

@@ -1,20 +1,19 @@
-Select Annotator → Open in the dropdown menu. The 3D Annotator will be launched.
-
-1.	Check red crosses in the object table of the right side. The checked objects will appear in the left side. Objects in the object table can be re-ordered by size, and users can see visible big objects by clicking the red crosses of large size objects.
-2.	The appeared objects can be rotated, panned, zoomed in/out with the mouse, and their names and colors (RGB) can be changed though the object table.
-3.	Users can control the background color, bounding box, and light projection through the accordion menu "Appearance".
-4.	The edited contents of the object table can be saved by clicking the button under the object table (CSV).
-
-Turn on the toggle switch in the accordion menu 'Marker label' (right side), then click on any appeared objects. Users will see red markers at the clicked surface location. 
-
-1.	The appeared markers are registered in the marker table. Their colors (RGB), names, radiuses, and deletion can be controlled through the marker table.
-2.	Users can also define the colors, names, and numbers of next makers through the accordion menu "Marker label" (right side).
-3.	The edited contents of the marker table can be saved by clicking the download button under the marker table (CSV).
-
-Click the "Save image" button at the right side. A screenshot of the scene will be saved as "Screenshot.png".
+### 3D Annotator：
+Dojoファイルを開いた状態で、 上端のドロップダウンメニュー左から二番目のAnntator → Openを選択してください。3D Annotatorが起動します。
+1. 右Object Tableの赤いX印(Visible)をクリックすると該当するIDのオブジェクト（セグメント）が表示されます。Object TableのSize欄をクリックしてSize順に並び替え、Size の大きなオブジェクトを表示するとわかりやすいです。
+	- 左表示パネル上、マウスの左ボタンを押した状態でドラックすることにより、オブジェクトの移動・回転ができます。
+	- 右Object Table上で名前(Name)と色(RGB)の変更ができます。
+	- テーブル下"Download CSV"ボタンをクリックすることで、テーブルの内容をCSV形式で保存できます。
+	- 右上段アコーディオンメニューのAppearanceを開くことで、背景色（白黒）の変更、境界ボックスの表示、オブジェクトへの照明強度の変更ができます。
+2. 右上段アコーディオンメニューMarker labelを開いて最上段のトグルボタンをONにしてください。その状態で左表示パネルのオブジェクトをクリックすると、赤色のマーカーを付与することができます。表示されたマーカーは、右Marker Tableに登録されます。
+	- アコーディオンメニューMarker labelより、付与するマーカーの半径(Radius)、色(RGB)、名前(Prefix)、名前番号(Suffix)を変更できます。
+	- 右Marker Table上で付与されたマーカーの名前(Name)、半径(Radius)、色(RGB)の変更、マーカーの消去(Delete)ができます。
+	- テーブル下"Download CSV"ボタンをクリックすることで、テーブルの内容をCSV形式で保存できます。
+3. 右上段アコーディオンメニューのSave imageをクリックすることで、左表示パネルにおける表示内容が"Screenshot.png"として保存されます。
 
 <BR>
 <p align="center">
-  <img src="Images/Annotator.png" alt="3D Annotator" width="650">
+  <img src="Images/Annotator.png" alt="3D Annotator" width="800">
 </p>
 <BR>
+

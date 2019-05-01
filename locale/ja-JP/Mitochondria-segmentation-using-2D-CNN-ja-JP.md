@@ -1,16 +1,16 @@
-Here we try automated mitochondria segmentation of a stack of EM images by use of a 2-dimentional deep neural network (2D DNN). The target EM stack was obtained by Kasthuri et al. ( Cell 162(3):648-61, 2015 ). The target brain region is mouse somatosensory cortex, and they used an automatic tape-collecting ultra-microtome system (ATUM) for SEM imaging (ATUM/SEM).  The EM stack was originally arranged for ISBI 2013 challenge ([SNEMI3D](http://brainiac2.mit.edu/SNEMI3D/)), and we here reuse it. The EM images are open to public under Open Data Commons Attribution License (ODC-By) v1.0. The original images were passed through the Contrast Limited Adaptive Histogram Equalization filter (CLAHE; blocksize 127,　Histogram bins 256, max slope 1.50).
+## 2次元CNNによるミトコンドリアのセグメンテーション
+
+UNI-EMによる2D CNNセグメンテーションの一例として、ATUM/SEMによって連続断層撮影されたMouse somatosensory cortexのミトコンドリアのセグメンテーションを行います。撮影データは ISBI 2013 challenge ([SNEMI3D](http://brainiac2.mit.edu/SNEMI3D/)) において用いられたものをそのまま使用させて頂いております。同データを用いた論文は Kasthuri et al. ( Cell 162(3):648-61, 2015 ) に出版されました。その後EM画像は Open Data Commons Attribution License (ODC-By) v1.0 ライセンスのもと公開されています。EM画像には、使用前に Contrast Limited Adaptive Histogram Equalization (CLAHE)フィルタを通しました (blocksize 127,　Histogram bins 256, max slope 1.50) 。
 
 - https://neurodata.io/data/kasthuri15/
 - https://opendatacommons.org/licenses/by/1-0/
 - http://docs.neurodata.io/kasthuri2015/kasthuri15docs.html
 
+#### ● 教師セグメンテーションの作成
 
-#### Preparation of ground truth
+1. 下の Example2DNN.zip をダウンロードして展開してください。dataフォルダの中身をUNI-EMフォルダ（[UNI-EM]）中のdataフォルダの中身と入れ替えてください。"[UNI-EM]/data/DNN_training_images" にトレーニング画像、"[UNI-EM]/data/DNN_ground_truth" に教師セグメンテーションが入っています(**Fig. 1.1**)。この教師セグメンテーション用いて、2. 2次元CNNのトレーニングと推論から始めても構いませんし、下の手順に従ってDojoを用いて教師セグメンテーションを作成することもできます。
 
-Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM installed PC. Replace the unzipped folders with the contents of the "data" folder in UNI-EM ([UNI-EM]). Here  the folder "[UNI-EM]/data/DNN_training_images" contains a training image, and the folder "[UNI-EM]/data/DNN_ground_truth" contains ground truth segmentation (**Fig. 1.1**).  Users can use the ground truth segmentation (see from No. 2), or draw the ground truth using Dojo as stated below.
-
-- "Example2DNN.zip": https://www.dropbox.com/s/k1baokh6yz1ucjk/Example2DNN.zip?dl=0
-
+	- "Example2DNN.zip": https://www.dropbox.com/s/k1baokh6yz1ucjk/Example2DNN.zip?dl=0
 <BR>
 <p align="center">
   <img src="Images/Training_GroundTruth.png" alt="2D DNN Training" width="600">
@@ -20,13 +20,14 @@ Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM insta
 </p>
 <BR>
 
-- Launch UNI-EM.
+- UNI-EMを起動してください。
 
-- Select Dojo → Import EM Stack/Segmentation from the dropdown menu. The dialog "Import Images & Segments" will appear (**Fig. 1.2**)。
+- UNI-EM上端のドロップダウンメニューより Dojo → Import EM Stack/Segmentation を選択して、Import Images & Segments ダイアログを起動してください(**Fig. 1.2**)。
 
-- Set the Source Image Folder as **"[UNI-EM]/data/DNN_trainig _images"**.
-- Check the Use blank segmentation box. The section "Source Segmentation Folder" will be disabled.
-- Specify the Destination Dojo Folder. Dojo style files will be stored in this folder.
+- Source Image Folder を **"[UNI-EM]/data/DNN_trainig _images"** に設定してください。
+	
+- Use blank segmentationをチェックして Segmentation folderを無効にしてください。
+- Destination Dojo Folderに分かりやすい場所のフォルダを指定してください。フォルダ中にDojo形式でファイルが保存されます。
 <BR>
 <p align="center">
   <img src="Images/GT_import.png" alt="Import a training image" width="600">
@@ -36,11 +37,11 @@ Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM insta
 </p>
 <BR>
 
-- Click the OK button. Dojo style files will be generated, then Dojo will be launched (**Fig. 1.3**).
-- Check how to use Dojo by controlling the Slice bar (**Fig. 1.3a**) and Zoom bar (**Fig. 1.3b**).
-- Click the Adjust button whose shape has a fused two area (**Fig. 1.3c**). A control panel will appear. Keep the number of PaintID as 255, and click the color panel below. The circular cursor will appear, and its radius will be changed by pressing the [=/-] key. Paint mitochondria using this cursor (**Fig. 1.3** red arrow). Press the Tab key to complete the drawing, or discard it by pressing the Esc key. Users can erase mis-painting by dragging the cursor after clicking the eraser icon. Also press the Tab key to complete the erasure and press the Esc key to discard it.
-- Save the mitochondria painting by selecting Dojo →Save Dojo Folder.
-- Export the mitochondria painting by selecting Dojo →Export Segmentation in the dropdown menu. In the export dialog, select the file format "PNG, 8bit, Grayscale." Users can also input Filename. After pressing the OK button, users further specify the saving folder. The painting image will be stored with the filename 0000.png. The painting image can be used for ground truth segmentation. Put this image at "[UNI-EM]/data/DNN_ground_truth".
+- Import Images & Segments ダイアログ最下段の OK をクリックして、Dojoファイルの生成を行ってください。ファイル作成後、Dojo が起動します (**Fig. 1.3**)。
+- 下段のSliceバー(**Fig. 1.3a**)、上段のZoomバー(**Fig. 1.3b**)を動かして、Dojoの動作を確認してください。 
+- ひょうたん形状のAdjustボタンをクリックして(**Fig. 1.3c**)、AdjustモードにしてくださいPaintID (既定ID[255]のままで) 下の色パネルをクリックしてください。ID 255のペイントモードになり、カーソル円が現れます ([=/-] で拡縮可)。ミトコンドリア部分をペイントしてセグメンテーション像を作成してください(**Fig. 1.3** 赤矢印)。Tabボタンを押すとペイントが反映されます。Escボタンを押すとキャンセルになります。また、消しゴムをクリックしたのち、余分な部分をドラッグして余分な部分を削ってください。Tabボタンで消去を反映し、Escボタンで消去をキャンセルします。
+- ミトコンドリアのペイントが終了したら、ドロップダウンメニューより Dojo →Save Dojo Folderとしてペイント結果を保存してください。
+- ドロップダウンメニューより Dojo →Export Segmentationとして、ペイント結果を保存します。Formatを"PNG, 8bit, Grayscale" としてくださいFilenameは空欄で結構です。OKをクリックしてダイアログより保存先フォルダを指定すると、ペイント結果（教師セグメンテーション像）が0000.pngとして保存されます。同教師セグメンテーション像を"[UNI-EM]/data/DNN_ground_truth"に置いてください。
 
 <BR>
 <p align="center">
@@ -50,19 +51,18 @@ Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM insta
   <font size="5"> <b>Figure 1.3. Drawing ground truth segmentation</b> </font>
 </p>
 <BR>
+	
+#### ● 2次元CNNのトレーニングと推論
 
+2. UNI-EMを起動してください。
 
-#### Training and inference
+3. UNI-EM上端のドロップダウンメニューより Segmentation → 2D DNN を選択して、2D DNNダイアログを起動してください(**Fig. 2a**)。
+	- Training タブを選択してください(**Fig. 2b**)。
+	- Image Folder が"[UNI-EM]/data/DNN_training_images" であること(**Fig. 2c**)、Segmentation Folder が "[UNI-EM]/data/DNN_ground_truth"であること(**Fig. 2d**)、また Checkpoint Folder ("[UNI-EM]/data/DNN_model_tensorflow") が存在することを確認してください(**Fig. 2e**)。
+	- ミトコンドリアのセグメンテーションにはResnetが最適であるため（参考１）、中段 Generator タブにて resnet を選択し(**Fig. 2f**)、 N res blocks を 16 に設定します(**Fig. 2g**)。
+	- 必要であれば、右列下段の "Save Parameters" をクリックしてパラメータを保存してください。"Load Parameters" をクリックすると保存したパラメータを呼び出すことができます。
 
-2. Launch UNI-EM.
-
-3. Select "Segmentation → 2DNN" from a UNI-EM dropdown menu to launch a dialogue that is named as 2D DNN (**Fig. 2a**).
-	- Select Training tab (**Fig. 2b**).
-	- Confirm that "Image Folder" targets [UNI-EM]/data/DNN_training_images (**Fig. 2c**), "Segmentation Folder" targets [UNI-EM]/data/DNN_ground_truth (**Fig. 2d**), and "Checkpoint Folder" targets [UNI-EM]/data/DNN_model_tensorflow (**Fig. 2e**).
-	- Select "resnet" from the tab menu in the middle (**Fig. 2f**), and set "N res blocks" as 16 (**Fig. 2g**). This is because Resnet is one of the best network topologies for mitochondria segmentation (Ref 1).
-	- Save all parameters by clicking "Save Parameters". The saved parameters are loaded by clicking "Load Parameters".
-
-4. Start Res-net training by clicking the Execute button (**Fig. 2h**). Users will see initial and progress messages in the console window (shown below). It takes 6-min for a desktop PC equipped with a NIVIDA GTX1070 GPU. The console window shows a message "saving model" when the training is finished. During and after the training period, users can visually inspect its progression through Tensorboad by selecting "Segmentation → Tensorboard".
+4. Training タブ最下段の Execute をクリックして、トレーニングを開始してください(**Fig. 2h**)。コンソールに起動に関するメッセージが現れたのち、プログレスメッセージが現れます（下）。トレーニング時間はNIVIDA GTX1070 GPUを搭載したPCで6分程度です。"saving model"と表示されたら、Trainingは終了です。トレーニング期間中、Segmentation → Tensorboard を選択して、"[UNI-EM]/data/DNN_model_tensorflow" フォルダを指定すると、トレーニングの進捗をグラフ表示することができます。 ここで、… remaining 6 min はトレーニングに後6分かかることを示します。
 ```2D DNN Training
         progress  epoch 49  step 1  image/sec 5.2  remaining 6 min
         discrim_loss 0.49639216
@@ -81,10 +81,10 @@ Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM insta
         gen_loss_classic 0.04729831
         saving model
 ```
-5. Select the inference tab in the 2D DNN dialogue (**Fig. 2b**).
-	- Confirm that "Image Folder " targets [UNI-EM]/data/DNN_test_images, "Output Segmentation Folder" targets [UNI-EM]/data/DNN_segmentation, and "Checkpoint Folder" targets [UNI-EM]/data/DNN_model_tensorflow.
+5. 2D DNNダイアログのInferenceタブを選択してください(**Fig. 2b**)。
+	- 最上段のImage Folder が "[UNI-EM]/data/_2DNN_test_images" であること、Output Segmentation Folder "[UNI-EM]/data/_2DNN_inference" であること、Checkpoint Folder が"[UNI-EM]/data/_2DNN_model_tensorflow" であることを確認してください。
 
-6. Start inference by clicking the "Execute" button in the Inference tab. Users will see initial and progress messages in the console window (shown below). Users will see "evaluated image 0099" when Inference is finished.
+6. Inferenceタブ最下段の Execute をクリックして、推論を開始してください。コンソールに起動に関するメッセージが現れたのち、次の様なプログレスメッセージが現れます。"evaluated image 0099"と表示されたら、Inferenceは終了です。
 ```2D DNN Inference
         parameter_count = 68334848
         loading all from checkpoint
@@ -97,7 +97,7 @@ Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM insta
         evaluated image 0098
         evaluated image 0099
 ```
-7. Confirm that the "Output Segmentation Folder" ( [UNI-EM]/data/DNN_segmentation ) contains 0000.png, 0001.png, ..., 0099.png .
+7. Output Segmentation Folder "[UNI-EM]/data/DNN_inference" に推論結果ファイル 0000.png, 0001.png, ..., 0099.png が保存されていることを確認してください。
 
 <p align="center">
   <img src="Images/2DNN_Training.png" alt="2D DNN dialog for training" width="600">
@@ -108,15 +108,16 @@ Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM insta
 <BR>
 
 
-#### Postprocessing: Binarization and 3D labeling
 
-8. Select "Plugins → 2D/3D Filters" from the dropdown menu. The 2D/3D filters dialog will appear (**Fig. 3**)。
-	- Drag Binary and 3D Label to the area of "Filter Application" (**Fig. 3a**).
-	- Confirm that "Target Folder" shows [UNI-EM]/data/DNN_ segmentation (**Fig. 3b**).
-	- Confirm that "Output Folder" shows [UNI-EM]/data/DNN_segmentation (**Fig. 3c**).
-	- Confirm that the thumbnail image of the images in "Target Folder" appears in the area "Target image" (**Fig. 3d**). Press the Obtain sample output button (**Fig. 3e**), then see an example output after passing those two image filters (**Fig. 3f**).
+#### ● 推論結果の後処理 [二値化およびラベリング]
 
-9. Click the Execute button, then the filters "binarization → 3D labeling" will be applied (**Fig. 3g**). Users will see the following progress messages, and the processed images will be stored in "Output Folder" .
+8. UNI-EM上端のドロップダウンメニューより Plugins → 2D/3D Filters を選択して、Filters ダイアログを起動してください(**Fig. 3**)。
+	- Binary (二値化) および3D Label （3次元ラベル）をFilter Application 欄にドラッグ＆ドロップしてください(**Fig. 3a**)。
+	- Target Folder が "[UNI-EM]/data/DNN_ segmentation " であることを確認してください(**Fig. 3b**)。
+	- Output Folder が "[UNI-EM]/data/DNN_segmentation" であることを確認してください(**Fig. 3c**)。
+	- Target Folder内画像のサムネイルが Target image に表示されていることを確認してください(**Fig. 3d**)。"Obtain sample output"ボタンをクリックすると(**Fig. 3e**)、二値化・3次元ラベリングフィルタの処理結果が表示されます(**Fig. 3f**)。
+
+9. Execute ボタンをクリックして、二値化 → 3次元ラベリングの適用を行ってください(**Fig. 3g**)。コンソールに次の様なプログレスメッセージが現れ、フィルタ処理後の画像がOutput Folder中に保存されます。
 ```
 	Loading images ...
 	Saving images ...
@@ -132,22 +133,22 @@ Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM insta
 <BR>
 
 
-#### Proofreading, annotation, and visualization
+#### ● 推論結果のプルーフリード、視覚化、アノテーション
 
-10. Select "Dojo → Import EM Stack/Segmentation" from the UNI-EM dropdown menu to launch the dialogue "Import Images & Segments".
-	- Set "Source Image Folder" as **[UNI-EM]/data/DNN_test_images** .
-	- Set "Source Segmentation Folder" as **[UNI-EM]/data/DNN_segmentation** .
-	- Create a file folder and set it as "Destination Dojo Folder". Dojo style files will be generated in this folder.
+10. UNI-EM上端のドロップダウンメニューより Dojo → Import EM Stack/Segmentation を選択して、Import Images & Segments ダイアログを起動してください。
+	- Source Image Folder を **"[UNI-EM]/data/DNN_test_images"** に設定してください。
+	- Source Segmentation Folder を **"[UNI-EM]/data/DNN_segmentation"** に設定してください。
+	- 分かりやすい場所にフォルダを作成して Destination Dojo Folder に指定してください。フォルダ中にDojo形式でファイルが保存されます。
 
-11. Generate the Dojo style files by clicking the "OK" button. The software Dojo will be launched after the file generation (**Fig. 4a**).
+11. Import Images & Segments ダイアログ最下段の OK をクリックして、Dojoファイルの生成を行ってください。ファイル作成後、Dojo が起動します(**Fig. 4a**)。
 
-12. Inspect successful segmentation visually through manipulating the bottom slice bar (**Fig. 4b**), top Zoom bar (**Fig. 4c**), and top Opacity bar (**Fig. 4d**).
+12. 下段のSliceバー(**Fig. 4b**)、上段のZoomバー(**Fig. 4c**)、Opacityバー(**Fig. 4d**)を動かしつつ、セグメンテーションの正確さを視覚的に確認してください。 
 
-13. Correct erroneous segmentation by entering the mode "Adjust". Click an icon whose shape has a fused two area (**Fig. 4e**). In the adjust mode, users can fill voids by dragging the circled cursor from a filled area. The =/- keys change its radius. Press the Tab key to verify the change, or the Esc key to cancel the change. Users can erase unnecessary areas by dragging the circled cursor after clicking the eraser icon (**Fig. 4f**).
+13. 不正確なセグメンテーションを校正する場合は、ひょうたん形状のAdjustボタンをクリックして(**Fig. 4e**)、Adjustモードにしてください。欠損がある部分に向かってカーソル円(=/-で拡縮)をドラッグすると欠損を埋めることができます。欠損を埋めたのち、Tabボタンを押して変更反映してください。Escボタンを押すとキャンセルになります。また、消しゴムをクリックしたのち(**Fig. 4f**）、余分な部分をドラッグして余分な部分を削ってください。Tabボタンで消去を反映し、Escボタンでキャンセルします。
 
-14. Save the segmentation after proofreading. Users can also export the segmentation by selecting "Dojo → Export Segmentation" from the UNI-EM dropdown menu. The export file style is sequential png/tiff images.
+14. 十分に校正ができたら、セグメンテーションを保存してください。また、UNI-EM上端のドロップダウンメニューより Dojo → Export Segmentation を選択することにより、校正したセグメンテーションファイルをpng/tiff形式で保存することができます。 
 
-15. Select "Annotator → Open" from the UNI-EM dropdown menu to launch the 3D Annotator. Users can visually inspect the 3D shapes of target objects, save 3D images, annotate the target objects, and locate markers (**Fig. 4g**). Refer [3D Annotator](../README.md#3D-Annotator) for detail.
+15. UNI-EM上端のドロップダウンメニューより Annotator → Open を選択して3D Annotatorを開いてください。セグメンテーションしたミトコンドリアの3次元形状の視覚化・保存、名前づけ（アノテーション）、Markerの設置ができます(**Fig. 4g**)。詳細な使い方は[使い方：3D Annotator](../README.ja.md#3D-Annotator)をご覧ください。
 
 <p align="center">
   <img src="Images/Proof_Annotation.png" alt="Proofreader Dojo and 3D Annotator" width="1000">
@@ -158,5 +159,6 @@ Download "Example2DNN.zip" from the link below and unzip it on your UNI-EM insta
 
 <BR><BR>
 
-- (Ref1) Dr. Torsten Bullmann conducted a parameter survey for the best segmentation of mitochondria, membranes, and PSDs.
+
+- (参考1) Dr. Torsten Bullmann がミトコンドリアのセグメンテーションのために最適なモデルを探索しています。
 	- <https://github.com/tbullmann/imagetranslation-tensorflow>
