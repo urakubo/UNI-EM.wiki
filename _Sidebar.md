@@ -10,7 +10,7 @@
   * [License](Home#License)
   * [Acknowledgments](#Acknowledgments)
 * How to use
-  * [Dojo proofreader](A-Dojo-proofreader)
+  * [Dojo proofreader](Dojo-proofreader)
   * [3D annotator](3D-annotator)
   * [2D CNNs](2D-CNNs)
   * [3D FFN](3D-FFN)
