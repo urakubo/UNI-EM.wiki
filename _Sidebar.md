@@ -1,5 +1,5 @@
 * [English](Home)
-* [Japanese](Home-ja-Ja)
+* [Japanese](locale.ja-JP.Home-ja-Ja)
 
 #### Table of Contents
 * [Overview](Home)
