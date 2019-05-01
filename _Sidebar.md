@@ -1,3 +1,6 @@
+* [English](Home)
+* [Japanese](Home-ja-Ja)
+
 #### Table of Contents
 * [Overview](Home)
   * [Introduction](Home#Introduction)
