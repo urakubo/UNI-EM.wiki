@@ -31,7 +31,7 @@
 
 <BR>
 <p align="center">
-  <img src="Images/_2DNN.png" alt="2D DNN" width="800">
+  <img src="Images/_2DNN.png" alt="2D DNN" width="650">
 </p>
 <BR>
 
