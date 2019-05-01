@@ -8,17 +8,17 @@
   * [インストール方法](Home-ja-JP#インストール方法)
   * [お願い](Home-ja-JP#お願い)
 * 使い方
-  * [Dojo proofreader](Dojo-proofreader-ja-JP)
-  * [3D annotator](3D-annotator-ja-JP)
-  * [2D CNNs](2D-CNNs-ja-JP)
-  * [3D FFN](3D-FFN-ja-JP)
-  * [2D/3D filters](2D-and-3D-filters-ja-JP)
+  * [Dojo proofreader](https://github.com/urakubo/UNI-EM/wiki/Dojo-proofreader-ja-JP)
+  * [3D annotator](https://github.com/urakubo/UNI-EM/wiki/3D-annotator-ja-JP)
+  * [2D CNNs](https://github.com/urakubo/UNI-EM/wiki/2D-CNNs-ja-JP)
+  * [3D FFN](https://github.com/urakubo/UNI-EM/wiki/3D-FFN-ja-JP)
+  * [2D/3D filters](https://github.com/urakubo/UNI-EM/wiki/2D-and-3D-filters-ja-JP)
 
 * 適用事例
-  * [2次元DNNによるミトコンドリアのセグメンテーション](Mitochondria-segmentation-using-2D-CNN-ja-JP)
-  * [3次元FFNによるニューロンのセグメンテーション](Neuron-segmentation-using-3D-FFN-ja-JP) 
+  * [2次元DNNによるミトコンドリアのセグメンテーション](https://github.com/urakubo/UNI-EM/wiki/Mitochondria-segmentation-using-2D-CNN-ja-JP)
+  * [3次元FFNによるニューロンのセグメンテーション](https://github.com/urakubo/UNI-EM/wiki/Neuron-segmentation-using-3D-FFN-ja-JP) 
 
 * 開発者向けトピック
-  * [プラグインの作り方](How-to-make-a-plugin-ja-JP)
+  * [プラグインの作り方](https://github.com/urakubo/UNI-EM/wiki/How-to-make-a-plugin-ja-JP)
   * Pythonアプリケーションの作り方
 
