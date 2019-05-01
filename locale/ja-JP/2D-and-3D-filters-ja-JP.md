@@ -10,7 +10,7 @@
 
 <BR>
 <p align="center">
-  <img src="Images/Filter.png" alt="Filter" width="800">
+  <img src="Images/Filter.png" alt="Filter" width="650">
 </p>
 <BR>
 
