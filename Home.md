@@ -31,13 +31,10 @@ Recommendation: High-performance NVIDIA graphics card such as GeForce GTX 1080ti
 We provide standalone versions (pyinstaller version) and Python source codes.
 
 ### Pyinstaller version 
-1.	Download one of the following two versions, and unzip it:
-	- CPU version (Ver0.70; 371 MB): https://www.dropbox.com/s/1jc9uh9bt7radnd/UNI-EM0.7_Pyinstaller_Light.zip?dl=0
-	- CPU version (Ver0.71; 280 MB): https://www.dropbox.com/s/9ffnhko5ov7v02u/UNI-EM0.71_Pyinstaller.zip?dl=0 (Not yet validated)
-   	- GPU version (Ver0.71: 955 MB): https://www.dropbox.com/s/54v38te0rvtopr6/UNI_EM0.71_GPU3.zip?dl=0
+1.	Download one of the Pyinstaller versions from the following link, and unzip it:
+	- https://github.com/urakubo/UNI-EM/blob/master/README.md#Installation
 
-	The GPU version is experimental (Huge), and it requires NVIDIA GPU over 3.5 compute capability.
-
+	The GPU version requires NVIDIA GPU over 3.5 compute capability.
 	- https://developer.nvidia.com/cuda-gpus
 
 2.	Download sample EM/segmentation dojo files from the following website, and unzip it:
