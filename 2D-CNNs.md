@@ -1,6 +1,8 @@
-We implemented 2D CNN (Resnet/U-net/Highwaynet/Densenet)-based segmentation programs. The original program is as follows:
+<!-- 
+Inference でイメージサイズが4の倍数しか受け付けない。
+-->
+We implemented 2D CNN (Resnet/U-net/Highwaynet/Densenet)-based segmentation programs.
 
-	- https://github.com/tbullmann/imagetranslation-tensorflow
 #### Requirements. 
 1.	one-page ground truth with 512 x 512 xy-pixels.
 2.	Six min training period with a NVIDIA-GPU card (in the case of GTX1070).
